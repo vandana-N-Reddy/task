@@ -21,6 +21,20 @@ public class Login {
 
     private boolean authenticate() {
         // Check credentials against database
+        // Main branch: Added logging functionality
+        System.out.println("Attempting login for user: " + username);
+        try {
+            boolean result = verifyCredentials();
+            System.out.println("Login " + (result ? "successful" : "failed") + " for user: " + username);
+            return result;
+        } catch (Exception e) {
+            System.err.println("Error during authentication: " + e.getMessage());
+            return false;
+        }
+    }
+
+    private boolean verifyCredentials() {
+        // Verify credentials against the database
         return true;
     }
 
